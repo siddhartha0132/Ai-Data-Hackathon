@@ -1,0 +1,18 @@
+import pandas as pd, sys
+df = pd.read_csv(sys.argv[1])
+print(repr(list(df.columns)))
+df.columns = df.columns.str.strip()
+for c in df.select_dtypes('object'): df[c] = df[c].str.strip()
+print(df.shape, df.isna().sum().sum(), df.duplicated().sum(), df.loan_id.duplicated().sum())
+print(df.describe().T.round(1).to_string())
+for c in ['education','self_employed','loan_status','loan_term','no_of_dependents']: print(df[c].value_counts().to_dict())
+num = df.select_dtypes('number').drop(columns='loan_id')
+print('negatives:', (num<0).sum()[lambda s:s>0].to_dict())
+print(df[df.residential_assets_value<0].residential_assets_value.value_counts().to_dict())
+print('zeros:', (num==0).sum()[lambda s:s>0].to_dict())
+q1,q3=num.quantile(.25),num.quantile(.75); iqr=q3-q1
+print('IQR outliers:', ((num<q1-1.5*iqr)|(num>q3+1.5*iqr)).sum()[lambda s:s>0].to_dict())
+print(df.groupby('loan_status').mean(numeric_only=True).T.round(0).to_string())
+df['cb']=pd.cut(df.cibil_score,[299,450,500,550,600,700,800,900])
+print(pd.crosstab(df.cb,df.loan_status,normalize='index').round(3))
+print(pd.crosstab(df.loan_term,df.loan_status,normalize='index').round(3))

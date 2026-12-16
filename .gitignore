@@ -1,0 +1,9 @@
+.DS_Store
+work/.venv/
+work/node_modules/
+work/package-lock.json
+work/__pycache__/
+download/
+aistudio_dl/
+run.rmp
+run_log.txt

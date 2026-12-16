@@ -1,0 +1,124 @@
+{
+  "cleaning": {
+    "rows": 4269,
+    "cols": 13,
+    "headers_with_spaces": 12,
+    "text_values_with_spaces": 12807,
+    "missing": 0,
+    "duplicates": 0,
+    "negative_residential": 28,
+    "approved": 2656,
+    "rejected": 1613,
+    "band_rate": {
+      "300-400": 10.1,
+      "401-450": 12.9,
+      "451-500": 9.6,
+      "501-549": 9.2,
+      "550-600": 99.4,
+      "601-650": 100.0,
+      "651-700": 98.9,
+      "701-750": 99.7,
+      "751-800": 99.2,
+      "801-900": 99.6
+    },
+    "low_cibil_term_rate": {
+      "2": 47.6,
+      "4": 56.8,
+      "6": 0.0,
+      "8": 0.0,
+      "10": 0.0,
+      "12": 0.0,
+      "14": 0.0,
+      "16": 0.0,
+      "18": 0.0,
+      "20": 0.0
+    },
+    "hi_cibil_rate": 99.5,
+    "lo_cibil_rate": 10.4,
+    "n_hi": 2484,
+    "n_lo": 1785
+  },
+  "models": {
+    "Decision Tree": {
+      "accuracy": 99.98,
+      "precision": 100.0,
+      "recall": 99.96,
+      "f1": 99.98,
+      "auc": 99.98,
+      "acc_std": 0.07,
+      "cm": {
+        "tp": 2655,
+        "fn": 1,
+        "fp": 0,
+        "tn": 1613
+      }
+    },
+    "Random Forest": {
+      "accuracy": 99.95,
+      "precision": 99.93,
+      "recall": 100.0,
+      "f1": 99.96,
+      "auc": 100.0,
+      "acc_std": 0.09,
+      "cm": {
+        "tp": 2656,
+        "fn": 0,
+        "fp": 2,
+        "tn": 1611
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": 91.22,
+      "precision": 92.74,
+      "recall": 93.19,
+      "f1": 92.95,
+      "auc": 96.9,
+      "acc_std": 0.93,
+      "cm": {
+        "tp": 2475,
+        "fn": 181,
+        "fp": 194,
+        "tn": 1419
+      }
+    }
+  },
+  "no_cibil": {
+    "Decision Tree": 61.3,
+    "Random Forest": 61.47,
+    "Logistic Regression": 60.76
+  },
+  "rf_importance": {
+    "cibil_score": 0.7987,
+    "loan_term": 0.0705,
+    "loan_to_income": 0.0403,
+    "asset_coverage": 0.022,
+    "total_assets": 0.0111,
+    "loan_amount": 0.0099,
+    "luxury_assets_value": 0.0097,
+    "commercial_assets_value": 0.0094,
+    "residential_assets_value": 0.0083,
+    "bank_asset_value": 0.0077,
+    "income_annum": 0.007,
+    "no_of_dependents": 0.0037,
+    "education": 0.0011,
+    "self_employed": 0.0009
+  },
+  "info_gain": {
+    "cibil_score": 0.5064,
+    "loan_term": 0.0272,
+    "asset_coverage": 0.0203,
+    "bank_asset_value": 0.0153,
+    "self_employed": 0.0047,
+    "commercial_assets_value": 0.0018,
+    "luxury_assets_value": 0.0009,
+    "no_of_dependents": 0.0,
+    "education": 0.0,
+    "income_annum": 0.0,
+    "loan_amount": 0.0,
+    "residential_assets_value": 0.0,
+    "total_assets": 0.0,
+    "loan_to_income": 0.0
+  },
+  "depth3_cv_acc": 99.88,
+  "depth3_rules": "|--- cibil_score <= 549.50\n|   |--- loan_term <= 5.00\n|   |   |--- loan_to_income <= 2.99\n|   |   |   |--- class: 0\n|   |   |--- loan_to_income >  2.99\n|   |   |   |--- class: 1\n|   |--- loan_term >  5.00\n|   |   |--- class: 0\n|--- cibil_score >  549.50\n|   |--- asset_coverage <= 1.01\n|   |   |--- loan_to_income <= 3.17\n|   |   |   |--- class: 0\n|   |   |--- loan_to_income >  3.17\n|   |   |   |--- class: 0\n|   |--- asset_coverage >  1.01\n|   |   |--- class: 1\n"
+}
