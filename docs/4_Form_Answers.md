@@ -11,7 +11,7 @@ The team leader submits once. You can edit later from the confirmation email unt
 | Process file (.rmp), 1 file | `RNGGods_Process.rmp`. Use the version re-exported from AI Studio after a successful run. |
 | Dataset, up to 5 files | `RNGGods_Dataset_Raw.csv` + `RNGGods_Dataset_Cleaned.csv` |
 | Presentation, 1 file | `RNGGods_PPT.pptx` (or `RNGGods_PPT.pdf` if you're worried about fonts) |
-| Track B link (optional) | your published Mendix app URL |
+| Track B link (optional) | leave blank (we did Track A only) |
 
 ## Problem statement (if a sentence is needed)
 Loan Approval: predict whether a loan application is Approved or Rejected from 11 applicant details (income, loan amount and term, CIBIL score, assets, education, employment) in 4,269 Kaggle records. We clean the data, compare Decision Tree, Random Forest and Logistic Regression in Siemens AI Studio with 10-fold cross-validation, and explain which factors drive approval.

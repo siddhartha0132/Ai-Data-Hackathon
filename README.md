@@ -1,7 +1,7 @@
 # Ai-Data-Hackathon
 
 **Team RNG gods · AI Datathon 2026 · Dept. of CSBS, BMSCE (with Siemens)**
-Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner) + Track B (Mendix app, optional).
+Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner). Track B (Mendix) skipped.
 
 | | |
 |---|---|
@@ -19,7 +19,7 @@ Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner) +
 | Process file (.rmp), 1 file | `RNGGods_Process.rmp`. Open it in AI Studio, set the CSV path, run it, then **File → Export Process** and upload that copy. |
 | Dataset, up to 5 files | `RNGGods_Dataset_Raw.csv` (original Kaggle file) + `RNGGods_Dataset_Cleaned.csv` |
 | Presentation (8–10 slides) | `RNGGods_PPT.pptx` (10 slides, speaker notes included) or `RNGGods_PPT.pdf` |
-| Track B link | your published Mendix app URL (build steps: `docs/3_Mendix_App_Guide.md`) |
+| Track B link | leave blank (skipped) |
 | Problem statement | Loan Approval. Full sentence in `docs/4_Form_Answers.md` |
 
 > The `.rmp` was written by hand and **has not been run inside AI Studio yet**. Run it once on a Windows laptop with AI Studio (steps below) before uploading. Every number in the deck was reproduced in Python (`work/analysis.py`).
@@ -38,7 +38,7 @@ Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner) +
 1. **CIBIL 550 is a cliff.** Below 550, 10.4% are approved; at 550 or above, 99.5%. "CIBIL ≥ 550 → approve" alone is right 95.4% of the time.
 2. **Without CIBIL, every model drops to about 61%,** which is worse than approving everyone (62.2%). Income, loan amount, education and dependents have zero information gain.
 3. **Low score? Only a short loan gets through.** Below 550, only 2–4 year terms were ever approved (48–57%); 6 years or longer: 0%.
-4. **The whole model fits in 3 rules (99.9%),** which the Mendix app uses:
+4. **The whole model fits in 3 rules (99.9%):**
    - CIBIL ≥ 550 and total assets > loan amount → **Approve**
    - CIBIL ≥ 550 and total assets ≤ loan amount → **Reject**
    - CIBIL < 550 → **Approve** only if term ≤ 4 years and loan > 3× income; otherwise **Reject**
@@ -103,15 +103,14 @@ python -m venv .venv
 
 ```
 submission/   files to upload (rmp, raw + cleaned CSV, PPTX, PDF)
-docs/         1_Run_in_AI_Studio · 2_Demo_Script_5min · 3_Mendix_App_Guide · 4_Form_Answers
+docs/         1_Run_in_AI_Studio · 2_Demo_Script_5min · 4_Form_Answers
 work/         analysis.py (cleaning + models, mirrors the .rmp) · deck_charts.py · build_deck.js · results.json · charts
 ```
 
 ## Before the deadline
 - [ ] Run the `.rmp` in AI Studio on Windows and export it again (Option 1)
 - [ ] If AI Studio's decimals differ, update slide 6
-- [ ] Build and publish the Mendix app (`docs/3_Mendix_App_Guide.md`); test with the 4 cases in `docs/2_Demo_Script_5min.md`
 - [ ] Team leader submits the form with name + USN, before **Thu 17 Dec, 6:00 PM**
-- [ ] Demo day: deck + AI Studio (already run once) + Mendix tab open; follow `docs/2_Demo_Script_5min.md`
+- [ ] Demo day: deck + AI Studio (already run once) open; follow `docs/2_Demo_Script_5min.md`
 
 Dataset: Kaggle "Loan Approval Prediction Dataset" (architsharma01), 4,269 rows × 13 columns.

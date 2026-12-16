@@ -1,7 +1,7 @@
 # 5-minute demo script: RNG gods, Loan Approval
 
-Fri 18 Dec, 10 AM, CSBS Lab. Before the session, have three things open: the deck (slide 1), AI Studio with the process **already run once**, and the Mendix app in a browser tab.
-Split the talking between 2–3 people. Suggested split: **A** = slides 1–5, **B** = AI Studio demo + slides 6–8, **C** = slide 9, Mendix demo and close.
+Fri 18 Dec, 10 AM, CSBS Lab. Before the session, have two things open: the deck (slide 1) and AI Studio with the process **already run once**.
+Split the talking between 2–3 people. Suggested split: **A** = slides 1–5, **B** = AI Studio demo + slides 6–8, **C** = slide 9, rule walk-through and close.
 
 | Time | Who | On screen | Say (short version; full notes are in the PPT speaker notes) |
 |---|---|---|---|
@@ -13,10 +13,10 @@ Split the talking between 2–3 people. Suggested split: **A** = slides 1–5, *
 | 2:40 | B | Slide 6 | "Trees win because the bank's rule is a cut-off. We pick the Decision Tree because a person can read it." |
 | 3:00 | B | Slides 7–8 | "Below 550: 10% approved. Above: 99.5%. And when we *removed* CIBIL, accuracy fell to 61%, worse than approving everyone." |
 | 3:35 | C | Slide 9 | "Below 550 there's one way in: a 2–4 year loan. The whole model fits in 3 rules at 99.9%." |
-| 3:55 | C | **Mendix app** | Enter test case 1 (approve) and then test case 3 (low CIBIL, short term → approve). Change the term to 8 years → reject. |
-| 4:30 | C | Slide 10 | "Takeaways: CIBIL is the gate, simple beats complex, and it's usable as an app. Limitation: the dataset looks rule-generated, so we'd validate on real bank data. Thank you." |
+| 3:55 | C | Slide 9 (rules card) | Walk 2 applicants through the rules: case 3 (CIBIL 547, 2-yr loan → approved) and case 4 (CIBIL 417, 8-yr loan → rejected). "Same low score, and the term decides it." |
+| 4:30 | C | Slide 10 | "Takeaways: CIBIL is the gate, simple beats complex, and 3 rules explain every decision. Limitation: the dataset looks rule-generated, so we'd validate on real bank data. Thank you." |
 
-## Mendix test cases (real rows from the dataset)
+## Rule walk-through cases (real rows from the dataset)
 
 | # | CIBIL | Term (yr) | Income (Rs) | Loan (Rs) | Total assets (Rs) | Expected |
 |---|---|---|---|---|---|---|

@@ -85,7 +85,7 @@ function card(s, x, y, w, h, fill, name) {
     { text: "Predict Approved / Rejected from 11 applicant facts", options: { bullet: true, breakLine: true } },
     { text: "Compare 3 models fairly (10-fold cross-validation)", options: { bullet: true, breakLine: true } },
     { text: "Explain which facts actually drive the decision", options: { bullet: true, breakLine: true } },
-    { text: "Turn it into a simple app anyone can try (Mendix)", options: { bullet: true } },
+    { text: "Turn it into plain rules a loan officer can use", options: { bullet: true } },
   ], { x: 0.6, y: 1.6, w: 6.4, h: 4.8, fontSize: 17, color: C.text1, valign: "top", paraSpaceAfter: 8, margin: 0, isTextBox: true });
   const stats = [[CL.rows.toLocaleString("en-IN"), "loan applications"], ["11", "input facts per applicant"], [base + "%", "were approved"]];
   for (let i = 0; i < 3; i++) {
@@ -242,7 +242,7 @@ function card(s, x, y, w, h, fill, name) {
   s.addText([{ text: R.depth3_cv_acc.toFixed(1) + "% ", options: { bold: true, fontSize: 28, fontFace: "Cambria", color: C.accent2 } },
     { text: "accuracy with just these 3 rules (depth-3 tree, cross-validated)", options: { fontSize: 14 } }],
     { x: 7.8, y: 4.45, w: 4.7, h: 1.1, color: C.text1, margin: 0, valign: "top", isTextBox: true });
-  s.addNotes(`Below 550 there's exactly one way in: a 2 or 4 year loan. Every low-score applicant asking for 6 years or more was rejected. A depth-3 decision tree turns everything into three plain rules and still scores ${R.depth3_cv_acc.toFixed(1)}%. These three rules are what our Mendix app runs. Honest note: rule 3 says a bigger loan relative to income helps low-score applicants, which no real bank would do. That tells us this public dataset was likely generated from rules, and we'd want real bank data before deploying.`);
+  s.addNotes(`Below 550 there's exactly one way in: a 2 or 4 year loan. Every low-score applicant asking for 6 years or more was rejected. A depth-3 decision tree turns everything into three plain rules and still scores ${R.depth3_cv_acc.toFixed(1)}%. A loan officer could apply these by hand. Honest note: rule 3 says a bigger loan relative to income helps low-score applicants, which no real bank would do. That tells us this public dataset was likely generated from rules, and we'd want real bank data before deploying.`);
 
   // ---------- 10. Closing ----------
   pres.addSection({ title: "Close" });
@@ -250,7 +250,7 @@ function card(s, x, y, w, h, fill, name) {
   s.addText("Takeaways", { x: 0.8, y: 0.6, w: 11.7, h: 0.9, fontSize: 36, bold: true, color: C.background1, fontFace: "Cambria", margin: 0, isTextBox: true });
   const tk = [[fa.FaGaugeHigh, "Credit score is the gate", "The single rule CIBIL 550+ = Approve is right 95.4% of the time. Fix your CIBIL before applying."],
     [fa.FaSitemap, "Simple model wins", "A readable Decision Tree matches Random Forest (99.98%) and can explain every rejection."],
-    [fa.FaMobileScreenButton, "Try it: Mendix app", "Enter your details and get Approve / Reject with the rule that decided it (Track B)."]];
+    [fa.FaListCheck, "3 rules, 99.9%", "The full model fits on an index card, so every rejection comes with a clear, fixable reason."]];
   for (let i = 0; i < 3; i++) {
     const x = 0.8 + i * 4.0;
     s.addShape(pres.shapes.OVAL, { x, y: 1.9, w: 0.9, h: 0.9, fill: { color: HEX.maroon }, line: { color: HEX.maroon }, objectName: "Icon circle " + (i + 1) });
@@ -262,7 +262,7 @@ function card(s, x, y, w, h, fill, name) {
     { text: "one public dataset that looks rule-generated; next we'd test on real bank data, add fairness checks, and plug the model into our LoanMitra chatbot." }],
     { x: 0.8, y: 5.5, w: 11.7, h: 0.8, fontSize: 14, color: C.background2, margin: 0, valign: "top", isTextBox: true });
   s.addText("Thank you  ·  Team RNG gods", { x: 0.8, y: 6.45, w: 11.7, h: 0.5, fontSize: 18, bold: true, color: C.background1, margin: 0, isTextBox: true });
-  s.addNotes("Three takeaways. One: CIBIL 550 is the gate. Two: the simplest explainable model wins. Three: you can try it in our Mendix app. [Demo the app: one approve case, one reject case.] We're honest about the limits: one public dataset that looks rule-generated. Next we'd validate on real data and plug it into LoanMitra, the loan chatbot we built at TCS Tech Day. Thank you.");
+  s.addNotes("Three takeaways. One: CIBIL 550 is the gate. Two: the simplest explainable model wins. Three: the whole model fits in three rules, so every rejected applicant can be told exactly what to fix. We're honest about the limits: one public dataset that looks rule-generated. Next we'd validate on real data and plug it into LoanMitra, the loan chatbot we built at TCS Tech Day. Thank you.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
