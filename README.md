@@ -12,6 +12,20 @@ Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner). 
 
 ---
 
+## For the teammate on Windows (with Claude Code)
+
+1. `git clone https://github.com/siddhartha0132/Ai-Data-Hackathon.git` and `cd Ai-Data-Hackathon`
+2. Start Claude Code in that folder and say:
+   > **Follow CLAUDE.md: install AI Studio, run and fix RNGGods_Process.rmp, and give me the final files to upload.**
+3. Claude reads [`CLAUDE.md`](CLAUDE.md). It downloads the official AI Studio Windows installer, runs the process headless, fixes any failing operator, and records the real numbers in `docs/AI_Studio_Results.md`.
+4. You do 3 manual steps when Claude asks:
+   - click through the installer
+   - open AI Studio once to accept the licence
+   - at the end, use Import → Run → Export Process in the GUI, so the `.rmp` carries the real AI Studio version
+5. To push the results, your GitHub account needs collaborator access to this repo. Otherwise just send the `.rmp` back.
+
+---
+
 ## What to upload (all in `submission/`)
 
 | Form field | File |
@@ -108,7 +122,7 @@ work/         analysis.py (cleaning + models, mirrors the .rmp) · deck_charts.p
 ```
 
 ## Before the deadline
-- [ ] Run the `.rmp` in AI Studio on Windows and export it again (Option 1)
+- [ ] Teammate on Windows: run Claude Code with `CLAUDE.md` (installs AI Studio, runs and fixes the `.rmp`), then export it from the GUI
 - [ ] If AI Studio's decimals differ, update slide 6
 - [ ] Team leader submits the form with name + USN, before **Thu 17 Dec, 6:00 PM**
 - [ ] Demo day: deck + AI Studio (already run once) open; follow `docs/2_Demo_Script_5min.md`
