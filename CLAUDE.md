@@ -5,6 +5,12 @@ You're helping team **RNG gods** finish their AI Datathon 2026 submission (BMSCE
 
 Everything is already done except one thing: **the AI Studio process file `submission/RNGGods_Process.rmp` has never been run inside AI Studio.** It was written by hand on a Mac, where AI Studio can't run (Apple Silicon). Your job is to install AI Studio on this Windows laptop, run the process, fix it if any operator fails, and leave the team with files they can upload directly.
 
+## Status (17 Dec 2026): tasks 1–5 are done, don't redo them
+- The process runs in AI Studio 2609 with no operator fixes. Version stamps in the `.rmp` come from AI Studio's engine (not the GUI Export button).
+- AI Studio numbers are in `docs/AI_Studio_Results.md`: Decision Tree 99.84%, Random Forest 99.95%, Logistic Regression 91.22%.
+- Slides 6, 8 and 10, the slide 6 notes, the PDF and the demo script use those numbers. `README.md` and `work/` still show the Python reference.
+- Still to check: the Google Form submission by the team leader (deadline 6:00 PM IST).
+
 Read `README.md` for the full project context. Don't redo the analysis, the datasets or the deck. Those are final.
 
 ## Rules

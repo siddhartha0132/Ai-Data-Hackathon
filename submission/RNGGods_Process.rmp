@@ -1,318 +1,322 @@
-<?xml version="1.0" encoding="UTF-8"?><process version="10.1.001">
+<?xml version="1.0" encoding="utf-8"?><process version="12.2.002">
   <context>
-    <input/>
-    <output/>
-    <macros/>
+    <input />
+    <output />
+    <macros />
   </context>
-  <operator activated="true" class="process" compatibility="10.1.001" expanded="true" name="Process">
-    <parameter key="logverbosity" value="init"/>
-    <parameter key="random_seed" value="42"/>
-    <parameter key="send_mail" value="never"/>
-    <parameter key="notification_email" value=""/>
-    <parameter key="process_duration_for_mail" value="30"/>
-    <parameter key="encoding" value="SYSTEM"/>
+  <operator activated="true" class="process" compatibility="12.2.002" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init" />
+    <parameter key="random_seed" value="42" />
+    <parameter key="send_mail" value="never" />
+    <parameter key="notification_email" value="" />
+    <parameter key="process_duration_for_mail" value="30" />
+    <parameter key="encoding" value="SYSTEM" />
     <process expanded="true">
-      <operator activated="true" class="read_csv" compatibility="10.1.001" expanded="true" height="68" name="Read Loan CSV" width="90" x="45" y="85">
-        <parameter key="csv_file" value="RNGGods_Dataset_Raw.csv"/>
-        <parameter key="column_separators" value=","/>
-        <parameter key="trim_lines" value="false"/>
-        <parameter key="use_quotes" value="true"/>
-        <parameter key="quotes_character" value="&quot;"/>
-        <parameter key="escape_character" value="\"/>
-        <parameter key="skip_comments" value="false"/>
-        <parameter key="comment_characters" value="#"/>
-        <parameter key="starting_row" value="1"/>
-        <parameter key="parse_numbers" value="true"/>
-        <parameter key="decimal_character" value="."/>
-        <parameter key="grouped_digits" value="false"/>
-        <parameter key="grouping_character" value=","/>
-        <parameter key="infinity_representation" value=""/>
-        <parameter key="date_format" value=""/>
-        <parameter key="first_row_as_names" value="true"/>
-        <list key="annotations"/>
-        <parameter key="time_zone" value="SYSTEM"/>
-        <parameter key="locale" value="English (United States)"/>
-        <parameter key="encoding" value="UTF-8"/>
-        <parameter key="read_all_values_as_polynominal" value="false"/>
-        <list key="data_set_meta_data_information"/>
-        <parameter key="read_not_matching_values_as_missings" value="true"/>
+      <operator activated="true" class="read_csv" compatibility="10.2.000" expanded="true" height="68" name="Read Loan CSV" width="90" x="45" y="85">
+        <parameter key="csv_file" value="RNGGods_Dataset_Raw.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="trim_lines" value="false" />
+        <parameter key="use_quotes" value="true" />
+        <parameter key="quotes_character" value="&quot;" />
+        <parameter key="escape_character" value="\" />
+        <parameter key="skip_comments" value="false" />
+        <parameter key="comment_characters" value="#" />
+        <parameter key="starting_row" value="1" />
+        <parameter key="parse_numbers" value="true" />
+        <parameter key="decimal_character" value="." />
+        <parameter key="grouped_digits" value="false" />
+        <parameter key="grouping_character" value="," />
+        <parameter key="infinity_representation" value="" />
+        <parameter key="date_format" value="" />
+        <parameter key="first_row_as_names" value="true" />
+        <list key="annotations" />
+        <parameter key="time_zone" value="SYSTEM" />
+        <parameter key="locale" value="English (United States)" />
+        <parameter key="encoding" value="UTF-8" />
+        <parameter key="read_all_values_as_polynominal" value="false" />
+        <list key="data_set_meta_data_information" />
+        <parameter key="read_not_matching_values_as_missings" value="true" />
         <description align="center" color="transparent" colored="false" width="126">Step 1: raw Kaggle file (4,269 rows, 13 columns). Set the file path here.</description>
       </operator>
-      <operator activated="true" class="rename_by_replacing" compatibility="10.1.001" expanded="true" height="82" name="Clean Column Names" width="90" x="179" y="85">
-        <parameter key="attribute_filter_type" value="all"/>
-        <parameter key="attribute" value=""/>
-        <parameter key="attributes" value=""/>
-        <parameter key="use_except_expression" value="false"/>
-        <parameter key="value_type" value="attribute_value"/>
-        <parameter key="use_value_type_exception" value="false"/>
-        <parameter key="except_value_type" value="time"/>
-        <parameter key="block_type" value="attribute_block"/>
-        <parameter key="use_block_type_exception" value="false"/>
-        <parameter key="except_block_type" value="value_matrix_row_start"/>
-        <parameter key="invert_selection" value="false"/>
-        <parameter key="include_special_attributes" value="true"/>
-        <parameter key="replace_what" value="^\s*(.*?)\s*$"/>
-        <parameter key="replace_by" value="$1"/>
+      <operator activated="true" class="rename_by_replacing" compatibility="12.2.002" expanded="true" height="82" name="Clean Column Names" width="90" x="179" y="85">
+        <parameter key="attribute_filter_type" value="all" />
+        <parameter key="attribute" value="" />
+        <parameter key="attributes" value="" />
+        <parameter key="use_except_expression" value="false" />
+        <parameter key="value_type" value="attribute_value" />
+        <parameter key="use_value_type_exception" value="false" />
+        <parameter key="except_value_type" value="time" />
+        <parameter key="block_type" value="attribute_block" />
+        <parameter key="use_block_type_exception" value="false" />
+        <parameter key="except_block_type" value="value_matrix_row_start" />
+        <parameter key="invert_selection" value="false" />
+        <parameter key="include_special_attributes" value="true" />
+        <parameter key="replace_what" value="^\s*(.*?)\s*$" />
+        <parameter key="replace_by" value="$1" />
         <description align="center" color="transparent" colored="false" width="126">Step 2: 12 of 13 headers start with a space</description>
       </operator>
-      <operator activated="true" class="trim" compatibility="10.1.001" expanded="true" height="82" name="Trim Text Values" width="90" x="313" y="85">
-        <parameter key="attribute_filter_type" value="all"/>
-        <parameter key="attribute" value=""/>
-        <parameter key="attributes" value=""/>
-        <parameter key="use_except_expression" value="false"/>
-        <parameter key="value_type" value="nominal"/>
-        <parameter key="use_value_type_exception" value="false"/>
-        <parameter key="except_value_type" value="file_path"/>
-        <parameter key="block_type" value="single_value"/>
-        <parameter key="use_block_type_exception" value="false"/>
-        <parameter key="except_block_type" value="single_value"/>
-        <parameter key="invert_selection" value="false"/>
-        <parameter key="include_special_attributes" value="false"/>
-        <description align="center" color="transparent" colored="false" width="126">Step 3: &quot; Graduate&quot; to &quot;Graduate&quot;, &quot; Approved&quot; to &quot;Approved&quot;</description>
+      <operator activated="true" class="trim" compatibility="12.2.002" expanded="true" height="82" name="Trim Text Values" width="90" x="313" y="85">
+        <parameter key="attribute_filter_type" value="all" />
+        <parameter key="attribute" value="" />
+        <parameter key="attributes" value="" />
+        <parameter key="use_except_expression" value="false" />
+        <parameter key="value_type" value="nominal" />
+        <parameter key="use_value_type_exception" value="false" />
+        <parameter key="except_value_type" value="file_path" />
+        <parameter key="block_type" value="single_value" />
+        <parameter key="use_block_type_exception" value="false" />
+        <parameter key="except_block_type" value="single_value" />
+        <parameter key="invert_selection" value="false" />
+        <parameter key="include_special_attributes" value="false" />
+        <description align="center" color="transparent" colored="false" width="126">Step 3: " Graduate" to "Graduate", " Approved" to "Approved"</description>
       </operator>
-      <operator activated="true" class="generate_attributes" compatibility="10.1.001" expanded="true" height="82" name="Fix Negatives + New Features" width="90" x="447" y="85">
+      <operator activated="true" class="generate_attributes" compatibility="12.2.002" expanded="true" height="82" name="Fix Negatives + New Features" width="90" x="447" y="85">
         <list key="function_descriptions">
-          <parameter key="residential_assets_value" value="if(residential_assets_value&lt;0,0,residential_assets_value)"/>
-          <parameter key="total_assets" value="residential_assets_value+commercial_assets_value+luxury_assets_value+bank_asset_value"/>
-          <parameter key="loan_to_income" value="loan_amount/income_annum"/>
-          <parameter key="asset_coverage" value="total_assets/loan_amount"/>
+          <parameter key="residential_assets_value" value="if(residential_assets_value&lt;0,0,residential_assets_value)" />
+          <parameter key="total_assets" value="residential_assets_value+commercial_assets_value+luxury_assets_value+bank_asset_value" />
+          <parameter key="loan_to_income" value="loan_amount/income_annum" />
+          <parameter key="asset_coverage" value="total_assets/loan_amount" />
         </list>
-        <parameter key="keep_all" value="true"/>
+        <parameter key="keep_all" value="true" />
         <description align="center" color="transparent" colored="false" width="126">Step 4: 28 negative residential assets set to 0; 3 engineered features</description>
       </operator>
-      <operator activated="true" class="nominal_to_binominal" compatibility="10.1.001" expanded="true" height="103" name="Text to Binominal" width="90" x="581" y="85">
-        <parameter key="return_preprocessing_model" value="false"/>
-        <parameter key="attribute_filter_type" value="all"/>
-        <parameter key="attribute" value=""/>
-        <parameter key="attributes" value=""/>
-        <parameter key="use_except_expression" value="false"/>
-        <parameter key="value_type" value="nominal"/>
-        <parameter key="use_value_type_exception" value="false"/>
-        <parameter key="except_value_type" value="time"/>
-        <parameter key="block_type" value="single_value"/>
-        <parameter key="use_block_type_exception" value="false"/>
-        <parameter key="except_block_type" value="single_value"/>
-        <parameter key="invert_selection" value="false"/>
-        <parameter key="include_special_attributes" value="false"/>
-        <parameter key="transform_binominal" value="false"/>
-        <parameter key="use_underscore_in_name" value="false"/>
+      <operator activated="true" class="nominal_to_binominal" compatibility="12.2.002" expanded="true" height="103" name="Text to Binominal" width="90" x="581" y="85">
+        <parameter key="return_preprocessing_model" value="false" />
+        <parameter key="attribute_filter_type" value="all" />
+        <parameter key="attribute" value="" />
+        <parameter key="attributes" value="" />
+        <parameter key="use_except_expression" value="false" />
+        <parameter key="value_type" value="nominal" />
+        <parameter key="use_value_type_exception" value="false" />
+        <parameter key="except_value_type" value="time" />
+        <parameter key="block_type" value="single_value" />
+        <parameter key="use_block_type_exception" value="false" />
+        <parameter key="except_block_type" value="single_value" />
+        <parameter key="invert_selection" value="false" />
+        <parameter key="include_special_attributes" value="false" />
+        <parameter key="transform_binominal" value="false" />
+        <parameter key="use_underscore_in_name" value="false" />
         <description align="center" color="transparent" colored="false" width="126">Step 5: education, self_employed, loan_status become yes/no type</description>
       </operator>
-      <operator activated="true" class="set_role" compatibility="10.1.001" expanded="true" height="82" name="Set Label + ID" width="90" x="715" y="85">
-        <parameter key="attribute_name" value="loan_status"/>
-        <parameter key="target_role" value="label"/>
+      <operator activated="true" class="set_role" compatibility="12.2.002" expanded="true" height="82" name="Set Label + ID" width="90" x="715" y="85">
+        <parameter key="attribute_name" value="loan_status" />
+        <parameter key="target_role" value="label" />
         <list key="set_additional_roles">
-          <parameter key="loan_id" value="id"/>
+          <parameter key="loan_id" value="id" />
         </list>
         <description align="center" color="transparent" colored="false" width="126">Step 6: predict loan_status; loan_id is ignored by models</description>
       </operator>
-      <operator activated="true" class="multiply" compatibility="10.1.001" expanded="true" height="187" name="Copy Data" width="90" x="849" y="85">
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="187" name="Copy Data" width="90" x="849" y="85">
         <description align="center" color="transparent" colored="false" width="126">One cleaned copy per model</description>
       </operator>
-      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.001" expanded="true" height="145" name="CV Decision Tree" width="90" x="1050" y="34">
-        <parameter key="split_on_batch_attribute" value="false"/>
-        <parameter key="leave_one_out" value="false"/>
-        <parameter key="number_of_folds" value="10"/>
-        <parameter key="sampling_type" value="stratified sampling"/>
-        <parameter key="use_local_random_seed" value="true"/>
-        <parameter key="local_random_seed" value="42"/>
-        <parameter key="enable_parallel_execution" value="true"/>
+      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.003" expanded="true" height="145" name="CV Decision Tree" width="90" x="1050" y="34">
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="number_of_folds" value="10" />
+        <parameter key="sampling_type" value="stratified sampling" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="true" />
         <process expanded="true">
-          <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="10.1.001" expanded="true" height="103" name="Decision Tree" width="90" x="112" y="34">
-            <parameter key="criterion" value="gain_ratio"/>
-            <parameter key="maximal_depth" value="10"/>
-            <parameter key="apply_pruning" value="true"/>
-            <parameter key="confidence" value="0.1"/>
-            <parameter key="apply_prepruning" value="true"/>
-            <parameter key="minimal_gain" value="0.01"/>
-            <parameter key="minimal_leaf_size" value="2"/>
-            <parameter key="minimal_size_for_split" value="4"/>
-            <parameter key="number_of_prepruning_alternatives" value="3"/>
+          <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="12.2.002" expanded="true" height="103" name="Decision Tree" width="90" x="112" y="34">
+            <parameter key="criterion" value="gain_ratio" />
+            <parameter key="maximal_depth" value="10" />
+            <parameter key="apply_pruning" value="true" />
+            <parameter key="confidence" value="0.1" />
+            <parameter key="apply_prepruning" value="true" />
+            <parameter key="minimal_gain" value="0.01" />
+            <parameter key="minimal_leaf_size" value="2" />
+            <parameter key="minimal_size_for_split" value="4" />
+            <parameter key="number_of_prepruning_alternatives" value="3" />
           </operator>
-          <connect from_port="training set" to_op="Decision Tree" to_port="training set"/>
-          <connect from_op="Decision Tree" from_port="model" to_port="model"/>
-          <portSpacing port="source_training set" spacing="0"/>
-          <portSpacing port="sink_model" spacing="0"/>
-          <portSpacing port="sink_through 1" spacing="0"/>
+          <connect from_port="training set" to_op="Decision Tree" to_port="training set" />
+          <connect from_op="Decision Tree" from_port="model" to_port="model" />
+          <portSpacing port="source_training set" spacing="0" />
+          <portSpacing port="sink_model" spacing="0" />
+          <portSpacing port="sink_through 1" spacing="0" />
         </process>
         <process expanded="true">
-          <operator activated="true" class="apply_model" compatibility="10.1.001" expanded="true" height="82" name="Apply DT" width="90" x="45" y="34">
-            <list key="application_parameters"/>
-            <parameter key="create_view" value="false"/>
+          <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply DT" width="90" x="45" y="34">
+            <list key="application_parameters" />
+            
           </operator>
-          <operator activated="true" class="performance_binominal_classification" compatibility="10.1.001" expanded="true" height="82" name="Performance DT" width="90" x="179" y="34">
-            <parameter key="manually_set_positive_class" value="true"/>
-            <parameter key="positive_class" value="Approved"/>
-            <parameter key="main_criterion" value="accuracy"/>
-            <parameter key="accuracy" value="true"/>
-            <parameter key="classification_error" value="false"/>
-            <parameter key="kappa" value="true"/>
-            <parameter key="AUC" value="true"/>
-            <parameter key="precision" value="true"/>
-            <parameter key="recall" value="true"/>
-            <parameter key="f_measure" value="true"/>
-            <parameter key="skip_undefined_labels" value="true"/>
-            <parameter key="use_example_weights" value="true"/>
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Performance DT" width="90" x="179" y="34">
+            <parameter key="manually_set_positive_class" value="true" />
+            <parameter key="positive_class" value="Approved" />
+            <parameter key="main_criterion" value="accuracy" />
+            <parameter key="accuracy" value="true" />
+            <parameter key="classification_error" value="false" />
+            <parameter key="kappa" value="true" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="true" />
+            <parameter key="recall" value="true" />
+            <parameter key="f_measure" value="true" />
+            <parameter key="skip_undefined_labels" value="true" />
+            <parameter key="use_example_weights" value="true" />
           </operator>
-          <connect from_port="model" to_op="Apply DT" to_port="model"/>
-          <connect from_port="test set" to_op="Apply DT" to_port="unlabelled data"/>
-          <connect from_op="Apply DT" from_port="labelled data" to_op="Performance DT" to_port="labelled data"/>
-          <connect from_op="Performance DT" from_port="performance" to_port="performance 1"/>
-          <portSpacing port="source_model" spacing="0"/>
-          <portSpacing port="source_test set" spacing="0"/>
-          <portSpacing port="source_through 1" spacing="0"/>
-          <portSpacing port="sink_test set results" spacing="0"/>
-          <portSpacing port="sink_performance 1" spacing="0"/>
-          <portSpacing port="sink_performance 2" spacing="0"/>
+          <connect from_port="model" to_op="Apply DT" to_port="model" />
+          <connect from_port="test set" to_op="Apply DT" to_port="unlabelled data" />
+          <connect from_op="Apply DT" from_port="labelled data" to_op="Performance DT" to_port="labelled data" />
+          <connect from_op="Performance DT" from_port="performance" to_port="performance 1" />
+          <portSpacing port="source_model" spacing="0" />
+          <portSpacing port="source_test set" spacing="0" />
+          <portSpacing port="source_through 1" spacing="0" />
+          <portSpacing port="sink_test set results" spacing="0" />
+          <portSpacing port="sink_performance 1" spacing="0" />
+          <portSpacing port="sink_performance 2" spacing="0" />
         </process>
         <description align="center" color="transparent" colored="false" width="126">Model 1: Decision Tree, 10-fold CV</description>
       </operator>
-      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.001" expanded="true" height="145" name="CV Random Forest" width="90" x="1050" y="238">
-        <parameter key="split_on_batch_attribute" value="false"/>
-        <parameter key="leave_one_out" value="false"/>
-        <parameter key="number_of_folds" value="10"/>
-        <parameter key="sampling_type" value="stratified sampling"/>
-        <parameter key="use_local_random_seed" value="true"/>
-        <parameter key="local_random_seed" value="42"/>
-        <parameter key="enable_parallel_execution" value="true"/>
+      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.003" expanded="true" height="145" name="CV Random Forest" width="90" x="1050" y="238">
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="number_of_folds" value="10" />
+        <parameter key="sampling_type" value="stratified sampling" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="true" />
         <process expanded="true">
-          <operator activated="true" class="concurrency:parallel_random_forest" compatibility="10.1.001" expanded="true" height="103" name="Random Forest" width="90" x="112" y="34">
-            <parameter key="number_of_trees" value="100"/>
-            <parameter key="criterion" value="gain_ratio"/>
-            <parameter key="maximal_depth" value="10"/>
-            <parameter key="apply_pruning" value="false"/>
-            <parameter key="apply_prepruning" value="false"/>
-            <parameter key="random_splits" value="false"/>
-            <parameter key="guess_subset_ratio" value="true"/>
-            <parameter key="voting_strategy" value="confidence vote"/>
-            <parameter key="use_local_random_seed" value="true"/>
-            <parameter key="local_random_seed" value="42"/>
-            <parameter key="enable_parallel_execution" value="true"/>
+          <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.002" expanded="true" height="103" name="Random Forest" width="90" x="112" y="34">
+            <parameter key="number_of_trees" value="100" />
+            <parameter key="criterion" value="gain_ratio" />
+            <parameter key="maximal_depth" value="10" />
+            <parameter key="apply_pruning" value="false" />
+            <parameter key="apply_prepruning" value="false" />
+            <parameter key="random_splits" value="false" />
+            <parameter key="guess_subset_ratio" value="true" />
+            <parameter key="voting_strategy" value="confidence vote" />
+            <parameter key="use_local_random_seed" value="true" />
+            <parameter key="local_random_seed" value="42" />
+            <parameter key="enable_parallel_execution" value="true" />
           </operator>
-          <connect from_port="training set" to_op="Random Forest" to_port="training set"/>
-          <connect from_op="Random Forest" from_port="model" to_port="model"/>
-          <portSpacing port="source_training set" spacing="0"/>
-          <portSpacing port="sink_model" spacing="0"/>
-          <portSpacing port="sink_through 1" spacing="0"/>
+          <connect from_port="training set" to_op="Random Forest" to_port="training set" />
+          <connect from_op="Random Forest" from_port="model" to_port="model" />
+          <portSpacing port="source_training set" spacing="0" />
+          <portSpacing port="sink_model" spacing="0" />
+          <portSpacing port="sink_through 1" spacing="0" />
         </process>
         <process expanded="true">
-          <operator activated="true" class="apply_model" compatibility="10.1.001" expanded="true" height="82" name="Apply RF" width="90" x="45" y="34">
-            <list key="application_parameters"/>
-            <parameter key="create_view" value="false"/>
+          <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply RF" width="90" x="45" y="34">
+            <list key="application_parameters" />
+            
           </operator>
-          <operator activated="true" class="performance_binominal_classification" compatibility="10.1.001" expanded="true" height="82" name="Performance RF" width="90" x="179" y="34">
-            <parameter key="manually_set_positive_class" value="true"/>
-            <parameter key="positive_class" value="Approved"/>
-            <parameter key="main_criterion" value="accuracy"/>
-            <parameter key="accuracy" value="true"/>
-            <parameter key="classification_error" value="false"/>
-            <parameter key="kappa" value="true"/>
-            <parameter key="AUC" value="true"/>
-            <parameter key="precision" value="true"/>
-            <parameter key="recall" value="true"/>
-            <parameter key="f_measure" value="true"/>
-            <parameter key="skip_undefined_labels" value="true"/>
-            <parameter key="use_example_weights" value="true"/>
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Performance RF" width="90" x="179" y="34">
+            <parameter key="manually_set_positive_class" value="true" />
+            <parameter key="positive_class" value="Approved" />
+            <parameter key="main_criterion" value="accuracy" />
+            <parameter key="accuracy" value="true" />
+            <parameter key="classification_error" value="false" />
+            <parameter key="kappa" value="true" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="true" />
+            <parameter key="recall" value="true" />
+            <parameter key="f_measure" value="true" />
+            <parameter key="skip_undefined_labels" value="true" />
+            <parameter key="use_example_weights" value="true" />
           </operator>
-          <connect from_port="model" to_op="Apply RF" to_port="model"/>
-          <connect from_port="test set" to_op="Apply RF" to_port="unlabelled data"/>
-          <connect from_op="Apply RF" from_port="labelled data" to_op="Performance RF" to_port="labelled data"/>
-          <connect from_op="Performance RF" from_port="performance" to_port="performance 1"/>
-          <portSpacing port="source_model" spacing="0"/>
-          <portSpacing port="source_test set" spacing="0"/>
-          <portSpacing port="source_through 1" spacing="0"/>
-          <portSpacing port="sink_test set results" spacing="0"/>
-          <portSpacing port="sink_performance 1" spacing="0"/>
-          <portSpacing port="sink_performance 2" spacing="0"/>
+          <connect from_port="model" to_op="Apply RF" to_port="model" />
+          <connect from_port="test set" to_op="Apply RF" to_port="unlabelled data" />
+          <connect from_op="Apply RF" from_port="labelled data" to_op="Performance RF" to_port="labelled data" />
+          <connect from_op="Performance RF" from_port="performance" to_port="performance 1" />
+          <portSpacing port="source_model" spacing="0" />
+          <portSpacing port="source_test set" spacing="0" />
+          <portSpacing port="source_through 1" spacing="0" />
+          <portSpacing port="sink_test set results" spacing="0" />
+          <portSpacing port="sink_performance 1" spacing="0" />
+          <portSpacing port="sink_performance 2" spacing="0" />
         </process>
         <description align="center" color="transparent" colored="false" width="126">Model 2: Random Forest (100 trees), 10-fold CV</description>
       </operator>
-      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.001" expanded="true" height="145" name="CV Logistic Regression" width="90" x="1050" y="442">
-        <parameter key="split_on_batch_attribute" value="false"/>
-        <parameter key="leave_one_out" value="false"/>
-        <parameter key="number_of_folds" value="10"/>
-        <parameter key="sampling_type" value="stratified sampling"/>
-        <parameter key="use_local_random_seed" value="true"/>
-        <parameter key="local_random_seed" value="42"/>
-        <parameter key="enable_parallel_execution" value="true"/>
+      <operator activated="true" class="concurrency:cross_validation" compatibility="10.1.003" expanded="true" height="145" name="CV Logistic Regression" width="90" x="1050" y="442">
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="number_of_folds" value="10" />
+        <parameter key="sampling_type" value="stratified sampling" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="true" />
         <process expanded="true">
-          <operator activated="true" class="h2o:logistic_regression" compatibility="9.10.001" expanded="true" height="124" name="Logistic Regression" width="90" x="112" y="34">
-            <parameter key="solver" value="AUTO"/>
-            <parameter key="reproducible" value="true"/>
-            <parameter key="maximum_number_of_threads" value="4"/>
-            <parameter key="use_regularization" value="false"/>
-            <parameter key="add_intercept" value="true"/>
-            <parameter key="standardize" value="true"/>
+          <operator activated="true" class="h2o:logistic_regression" compatibility="10.2.000" expanded="true" height="124" name="Logistic Regression" width="90" x="112" y="34">
+            <parameter key="solver" value="AUTO" />
+            <parameter key="reproducible" value="true" />
+            <parameter key="maximum_number_of_threads" value="4" />
+            <parameter key="use_regularization" value="false" />
+            <parameter key="add_intercept" value="true" />
+            <parameter key="standardize" value="true" />
           </operator>
-          <connect from_port="training set" to_op="Logistic Regression" to_port="training set"/>
-          <connect from_op="Logistic Regression" from_port="model" to_port="model"/>
-          <portSpacing port="source_training set" spacing="0"/>
-          <portSpacing port="sink_model" spacing="0"/>
-          <portSpacing port="sink_through 1" spacing="0"/>
+          <connect from_port="training set" to_op="Logistic Regression" to_port="training set" />
+          <connect from_op="Logistic Regression" from_port="model" to_port="model" />
+          <portSpacing port="source_training set" spacing="0" />
+          <portSpacing port="sink_model" spacing="0" />
+          <portSpacing port="sink_through 1" spacing="0" />
         </process>
         <process expanded="true">
-          <operator activated="true" class="apply_model" compatibility="10.1.001" expanded="true" height="82" name="Apply LR" width="90" x="45" y="34">
-            <list key="application_parameters"/>
-            <parameter key="create_view" value="false"/>
+          <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply LR" width="90" x="45" y="34">
+            <list key="application_parameters" />
+            
           </operator>
-          <operator activated="true" class="performance_binominal_classification" compatibility="10.1.001" expanded="true" height="82" name="Performance LR" width="90" x="179" y="34">
-            <parameter key="manually_set_positive_class" value="true"/>
-            <parameter key="positive_class" value="Approved"/>
-            <parameter key="main_criterion" value="accuracy"/>
-            <parameter key="accuracy" value="true"/>
-            <parameter key="classification_error" value="false"/>
-            <parameter key="kappa" value="true"/>
-            <parameter key="AUC" value="true"/>
-            <parameter key="precision" value="true"/>
-            <parameter key="recall" value="true"/>
-            <parameter key="f_measure" value="true"/>
-            <parameter key="skip_undefined_labels" value="true"/>
-            <parameter key="use_example_weights" value="true"/>
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Performance LR" width="90" x="179" y="34">
+            <parameter key="manually_set_positive_class" value="true" />
+            <parameter key="positive_class" value="Approved" />
+            <parameter key="main_criterion" value="accuracy" />
+            <parameter key="accuracy" value="true" />
+            <parameter key="classification_error" value="false" />
+            <parameter key="kappa" value="true" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="true" />
+            <parameter key="recall" value="true" />
+            <parameter key="f_measure" value="true" />
+            <parameter key="skip_undefined_labels" value="true" />
+            <parameter key="use_example_weights" value="true" />
           </operator>
-          <connect from_port="model" to_op="Apply LR" to_port="model"/>
-          <connect from_port="test set" to_op="Apply LR" to_port="unlabelled data"/>
-          <connect from_op="Apply LR" from_port="labelled data" to_op="Performance LR" to_port="labelled data"/>
-          <connect from_op="Performance LR" from_port="performance" to_port="performance 1"/>
-          <portSpacing port="source_model" spacing="0"/>
-          <portSpacing port="source_test set" spacing="0"/>
-          <portSpacing port="source_through 1" spacing="0"/>
-          <portSpacing port="sink_test set results" spacing="0"/>
-          <portSpacing port="sink_performance 1" spacing="0"/>
-          <portSpacing port="sink_performance 2" spacing="0"/>
+          <connect from_port="model" to_op="Apply LR" to_port="model" />
+          <connect from_port="test set" to_op="Apply LR" to_port="unlabelled data" />
+          <connect from_op="Apply LR" from_port="labelled data" to_op="Performance LR" to_port="labelled data" />
+          <connect from_op="Performance LR" from_port="performance" to_port="performance 1" />
+          <portSpacing port="source_model" spacing="0" />
+          <portSpacing port="source_test set" spacing="0" />
+          <portSpacing port="source_through 1" spacing="0" />
+          <portSpacing port="sink_test set results" spacing="0" />
+          <portSpacing port="sink_performance 1" spacing="0" />
+          <portSpacing port="sink_performance 2" spacing="0" />
         </process>
         <description align="center" color="transparent" colored="false" width="126">Model 3: Logistic Regression, 10-fold CV</description>
       </operator>
-      <operator activated="true" class="weight_by_information_gain" compatibility="10.1.001" expanded="true" height="82" name="Which Columns Matter" width="90" x="1050" y="646">
-        <parameter key="normalize_weights" value="true"/>
-        <parameter key="sort_weights" value="true"/>
-        <parameter key="sort_direction" value="descending"/>
+      <operator activated="true" class="weight_by_information_gain" compatibility="12.2.002" expanded="true" height="82" name="Which Columns Matter" width="90" x="1050" y="646">
+        <parameter key="normalize_weights" value="true" />
+        <parameter key="sort_weights" value="true" />
+        <parameter key="sort_direction" value="descending" />
         <description align="center" color="transparent" colored="false" width="126">Insight: information gain of every column</description>
       </operator>
-      <connect from_op="Read Loan CSV" from_port="output" to_op="Clean Column Names" to_port="example set input"/>
-      <connect from_op="Clean Column Names" from_port="example set output" to_op="Trim Text Values" to_port="example set input"/>
-      <connect from_op="Trim Text Values" from_port="example set output" to_op="Fix Negatives + New Features" to_port="example set input"/>
-      <connect from_op="Fix Negatives + New Features" from_port="example set output" to_op="Text to Binominal" to_port="example set input"/>
-      <connect from_op="Text to Binominal" from_port="example set output" to_op="Set Label + ID" to_port="example set input"/>
-      <connect from_op="Set Label + ID" from_port="example set output" to_op="Copy Data" to_port="input"/>
-      <connect from_op="Copy Data" from_port="output 1" to_op="CV Decision Tree" to_port="example set"/>
-      <connect from_op="Copy Data" from_port="output 2" to_op="CV Random Forest" to_port="example set"/>
-      <connect from_op="Copy Data" from_port="output 3" to_op="CV Logistic Regression" to_port="example set"/>
-      <connect from_op="Copy Data" from_port="output 4" to_op="Which Columns Matter" to_port="example set"/>
-      <connect from_op="Copy Data" from_port="output 5" to_port="result 1"/>
-      <connect from_op="CV Decision Tree" from_port="model" to_port="result 2"/>
-      <connect from_op="CV Decision Tree" from_port="performance 1" to_port="result 3"/>
-      <connect from_op="CV Random Forest" from_port="performance 1" to_port="result 4"/>
-      <connect from_op="CV Logistic Regression" from_port="performance 1" to_port="result 5"/>
-      <connect from_op="Which Columns Matter" from_port="weights" to_port="result 6"/>
-      <portSpacing port="source_input 1" spacing="0"/>
-      <portSpacing port="sink_result 1" spacing="0"/>
-      <portSpacing port="sink_result 2" spacing="0"/>
-      <portSpacing port="sink_result 3" spacing="0"/>
-      <portSpacing port="sink_result 4" spacing="0"/>
-      <portSpacing port="sink_result 5" spacing="0"/>
-      <portSpacing port="sink_result 6" spacing="0"/>
-      <portSpacing port="sink_result 7" spacing="0"/>
-      <description align="left" color="yellow" colored="true" height="120" left="45" resized="true" top="250" width="500">RNG gods - AI Datathon 2026 - Loan Approval&#10;&#10;Raw Kaggle data -&gt; clean headers -&gt; trim text -&gt; fix 28 negative asset values -&gt; add loan_to_income, total_assets, asset_coverage -&gt; compare Decision Tree, Random Forest and Logistic Regression with 10-fold cross-validation.&#10;&#10;Before running: click &quot;Read Loan CSV&quot; and point csv_file at RNGGods_Dataset_Raw.csv.</description>
+      <connect from_op="Read Loan CSV" from_port="output" to_op="Clean Column Names" to_port="example set input" />
+      <connect from_op="Clean Column Names" from_port="example set output" to_op="Trim Text Values" to_port="example set input" />
+      <connect from_op="Trim Text Values" from_port="example set output" to_op="Fix Negatives + New Features" to_port="example set input" />
+      <connect from_op="Fix Negatives + New Features" from_port="example set output" to_op="Text to Binominal" to_port="example set input" />
+      <connect from_op="Text to Binominal" from_port="example set output" to_op="Set Label + ID" to_port="example set input" />
+      <connect from_op="Set Label + ID" from_port="example set output" to_op="Copy Data" to_port="input" />
+      <connect from_op="Copy Data" from_port="output 1" to_op="CV Decision Tree" to_port="example set" />
+      <connect from_op="Copy Data" from_port="output 2" to_op="CV Random Forest" to_port="example set" />
+      <connect from_op="Copy Data" from_port="output 3" to_op="CV Logistic Regression" to_port="example set" />
+      <connect from_op="Copy Data" from_port="output 4" to_op="Which Columns Matter" to_port="example set" />
+      <connect from_op="Copy Data" from_port="output 5" to_port="result 1" />
+      <connect from_op="CV Decision Tree" from_port="model" to_port="result 2" />
+      <connect from_op="CV Decision Tree" from_port="performance 1" to_port="result 3" />
+      <connect from_op="CV Random Forest" from_port="performance 1" to_port="result 4" />
+      <connect from_op="CV Logistic Regression" from_port="performance 1" to_port="result 5" />
+      <connect from_op="Which Columns Matter" from_port="weights" to_port="result 6" />
+      <portSpacing port="source_input 1" spacing="0" />
+      <portSpacing port="sink_result 1" spacing="0" />
+      <portSpacing port="sink_result 2" spacing="0" />
+      <portSpacing port="sink_result 3" spacing="0" />
+      <portSpacing port="sink_result 4" spacing="0" />
+      <portSpacing port="sink_result 5" spacing="0" />
+      <portSpacing port="sink_result 6" spacing="0" />
+      <portSpacing port="sink_result 7" spacing="0" />
+      <description align="left" color="yellow" colored="true" height="120" left="45" resized="true" top="250" width="500">RNG gods - AI Datathon 2026 - Loan Approval
+
+Raw Kaggle data -&gt; clean headers -&gt; trim text -&gt; fix 28 negative asset values -&gt; add loan_to_income, total_assets, asset_coverage -&gt; compare Decision Tree, Random Forest and Logistic Regression with 10-fold cross-validation.
+
+Before running: click "Read Loan CSV" and point csv_file at RNGGods_Dataset_Raw.csv.</description>
     </process>
   </operator>
 </process>
