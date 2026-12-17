@@ -1,0 +1,30 @@
+<section id="process" class="dark">
+<p class="eyebrow">Method</p>
+<h2>Our Siemens AI Studio process</h2>
+<div class="row body-gap" style="gap:10px;align-items:center">
+<div class="step rise d1"><p class="step-t">Read CSV</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:28px;background:#E4A93A;flex:none"></x-shape>
+<div class="step rise d1"><p class="step-t">Rename by Replacing</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:28px;background:#E4A93A;flex:none"></x-shape>
+<div class="step rise d2"><p class="step-t">Trim</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:28px;background:#E4A93A;flex:none"></x-shape>
+<div class="step rise d2"><p class="step-t">Generate Attributes</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:28px;background:#E4A93A;flex:none"></x-shape>
+<div class="step rise d3"><p class="step-t">Nominal to Binominal</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:28px;background:#E4A93A;flex:none"></x-shape>
+<div class="step rise d3"><p class="step-t">Set Role: label = loan_status</p></div>
+</div>
+<div class="row" style="margin-top:56px;gap:16px;align-items:center">
+<x-shape kind="arrow-down" style="width:28px;height:40px;background:#E4A93A;flex:none"></x-shape>
+<p class="txt"><span class="strong">Multiply</span> sends one clean copy of the data to each branch</p>
+</div>
+<div class="row" style="margin-top:24px;gap:24px">
+<div class="branch branch-model rise d3"><p class="branch-k">10-fold cross-validation</p><h3>Decision Tree</h3></div>
+<div class="branch branch-model rise d4"><p class="branch-k">10-fold cross-validation</p><h3>Random Forest, 100 trees</h3></div>
+<div class="branch branch-model rise d4"><p class="branch-k">10-fold cross-validation</p><h3>Logistic Regression</h3></div>
+<div class="branch branch-weight rise d5"><p class="branch-k">Which columns matter?</p><h3>Weight by Information Gain</h3></div>
+</div>
+<div class="grow"></div>
+<p class="lead" style="width:1500px">Every applicant is scored once by a model that never saw them in training. Seed 42, so anyone who re-runs it gets the same numbers.</p>
+<aside>This is our AI Studio process, file RNGGods_Process.rmp. The top row is cleaning. Then Multiply sends the same clean data to three Cross Validation operators, one per model, and to Weight by Information Gain to rank the columns. 10-fold stratified cross-validation means each applicant is predicted by a model that never saw them. [Switch to AI Studio now: press Run, show the three performance vectors and the decision tree.]</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="statement" class="gold">
+<p class="eyebrow">Insight 2</p>
+<h2 style="width:1500px">Take CIBIL away and the models do worse than guessing</h2>
+<div class="row body-gap" style="gap:96px;align-items:flex-end">
+<div class="col rise d1" style="width:420px"><p class="num">99.84%</p><p class="txt ink" style="margin-top:12px">Decision Tree with CIBIL (AI Studio)</p></div>
+<div class="col rise d2" style="width:520px"><p class="num-xl">61.3%</p><p class="txt ink" style="margin-top:12px">The same models without CIBIL</p></div>
+<div class="col rise d3" style="width:420px"><p class="num">62.2%</p><p class="txt ink" style="margin-top:12px">Approve everyone, no model at all</p></div>
+</div>
+<div class="grow"></div>
+<p class="lead ink" style="width:1600px"><span class="strong">Information gain (AI Studio):</span> CIBIL 1.00 · loan term 0.04 · asset coverage 0.01 · income, loan amount, education and dependents 0.00</p>
+<p class="txt ink" style="margin-top:24px">The “without CIBIL” figure comes from our Python cross-check of the same pipeline.</p>
+<aside>We tested how much CIBIL matters: we removed it and retrained. Accuracy collapsed to about 61%, which is worse than just approving everyone, at 62%. So without a credit score, the other ten facts are almost useless. AI Studio’s Weight by Information Gain agrees: CIBIL scores 1.00, loan term 0.04, and income, loan amount, education and dependents carry zero information on their own.</aside>
+</section>

@@ -1,0 +1,39 @@
+<section id="data">
+<p class="eyebrow">The dataset</p>
+<h2>4,269 Indian loan applications</h2>
+<div class="row body-gap grow" style="gap:64px">
+<div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div class="card rise d1" style="gap:16px">
+<div class="row" style="gap:16px;align-items:center"><x-icon name="User" style="width:44px;height:44px;color:#B63A45"></x-icon><h3>Applicant</h3></div>
+<p class="txt">Dependents (0–5)<br>Education: Graduate or not<br>Self-employed: yes or no<br>Annual income (₹)</p>
+</div>
+<div class="card rise d2" style="gap:16px">
+<div class="row" style="gap:16px;align-items:center"><x-icon name="Banknote" style="width:44px;height:44px;color:#B63A45"></x-icon><h3>Loan</h3></div>
+<p class="txt">Loan amount (₹)<br>Loan term (2–20 years)</p>
+</div>
+<div class="card rise d3" style="gap:16px">
+<div class="row" style="gap:16px;align-items:center"><x-icon name="Gauge" style="width:44px;height:44px;color:#B63A45"></x-icon><h3>Credit</h3></div>
+<p class="txt">CIBIL score (300–900)</p>
+</div>
+<div class="card rise d4" style="gap:16px">
+<div class="row" style="gap:16px;align-items:center"><x-icon name="House" style="width:44px;height:44px;color:#B63A45"></x-icon><h3>Assets</h3></div>
+<p class="txt">Residential, commercial, luxury and bank assets (₹)</p>
+</div>
+</div>
+<div class="col" style="width:560px;gap:24px">
+<h3>Target: loan_status</h3>
+<div class="row" style="gap:6px;height:64px">
+<div class="bg-teal" style="width:62.2%;border-radius:12px 0 0 12px"></div>
+<div class="bg-red" style="flex:1;border-radius:0 12px 12px 0"></div>
+</div>
+<div class="row" style="justify-content:space-between">
+<div class="col"><p class="num c-teal">2,656</p><p class="txt" style="margin-top:8px">Approved · 62%</p></div>
+<div class="col" style="align-items:flex-end"><p class="num c-red">1,613</p><p class="txt" style="margin-top:8px">Rejected · 38%</p></div>
+</div>
+<p class="txt" style="margin-top:16px">Mildly imbalanced, so every cross-validation fold keeps the same 62 / 38 mix.</p>
+<div class="grow"></div>
+<p class="note">Source: Kaggle “Loan Approval Prediction Dataset” (architsharma01), submitted as RNGGods_Dataset_Raw.csv</p>
+</div>
+</div>
+<aside>Each row is one applicant. Four groups of facts: who they are, what loan they want, their CIBIL credit score, and what they own. The target is loan_status: 2,656 approved and 1,613 rejected, so a bit imbalanced but not badly. That’s why we used stratified folds.</aside>
+</section>

@@ -1,0 +1,32 @@
+<section id="rules">
+<p class="eyebrow">Insight 3</p>
+<h2>Low score? Only a short loan gets through</h2>
+<div class="row body-gap grow" style="gap:64px">
+<div class="col" style="width:860px">
+<p class="txt strong">Approval rate when CIBIL is below 550, by loan term</p>
+<div class="chart grow" style="gap:10px;margin-top:24px">
+<div class="ccol"><p class="cval">48%</p><div class="cbar bg-teal grow-up" style="height:238px"></div><p class="cband">2 yr</p></div>
+<div class="ccol"><p class="cval">57%</p><div class="cbar bg-teal grow-up" style="height:284px"></div><p class="cband">4 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">6 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">8 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">10 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">12 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">14 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">16 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">18 yr</p></div>
+<div class="ccol"><p class="cval">0%</p><div class="cbar bg-red" style="height:6px"></div><p class="cband">20 yr</p></div>
+</div>
+</div>
+<div class="card grow" style="padding:40px 48px">
+<h3>The whole model in 3 rules</h3>
+<div class="col" style="margin-top:24px">
+<div class="rule rise d1"><p class="rule-n">1</p><p class="rule-t">CIBIL 550+ and total assets cover the loan</p><p class="chip chip-ok">Approve</p></div>
+<div class="rule rise d2"><p class="rule-n">2</p><p class="rule-t">CIBIL 550+ but assets are below the loan</p><p class="chip chip-no">Reject</p></div>
+<div class="rule rise d3"><p class="rule-n">3</p><p class="rule-t">CIBIL under 550: approve only if the term is 4 years or less and the loan is over 3× income</p><p class="chip chip-no">Else reject</p></div>
+</div>
+<div class="grow"></div>
+<div class="row" style="gap:20px;align-items:baseline"><p class="num c-teal">99.9%</p><p class="txt">accuracy with just these 3 rules</p></div>
+</div>
+</div>
+<aside>Below 550 there’s exactly one way in: a 2 or 4 year loan. Every low-score applicant asking for 6 years or more was rejected. A depth-3 decision tree turns everything into three plain rules and still scores 99.9%. A loan officer could apply these by hand. Honest note: rule 3 says a bigger loan relative to income helps low-score applicants, which no real bank would do. That tells us this public dataset was probably generated from rules, and we’d want real bank data before deploying.</aside>
+</section>

@@ -1,0 +1,33 @@
+<section id="models">
+<p class="eyebrow">Results · Siemens AI Studio · 10-fold cross-validation</p>
+<h2>Trees win. A straight line can’t keep up.</h2>
+<div class="row body-gap" style="gap:24px">
+<div class="card grow rise d1" style="gap:16px;border:3px solid #E4A93A">
+<p class="badge">Our pick: explainable</p>
+<h3>Decision Tree</h3>
+<p class="num c-teal">99.84%</p>
+<div class="track"><div class="fill bg-teal" style="width:98.9%"></div></div>
+<p class="txt">AUC 99.86% · F1 99.87%<br>7 wrong out of 4,269</p>
+</div>
+<div class="card grow rise d2" style="gap:16px;border:3px solid #EEE9E2">
+<p class="badge" style="background:#DCD4CB">Most accurate</p>
+<h3>Random Forest</h3>
+<p class="num c-teal">99.95%</p>
+<div class="track"><div class="fill bg-teal" style="width:99.7%"></div></div>
+<p class="txt">AUC 100.00% · F1 99.96%<br>2 wrong out of 4,269</p>
+</div>
+<div class="card grow rise d3" style="gap:16px;border:3px solid #EEE9E2">
+<p class="badge" style="background:#DCD4CB">Linear baseline</p>
+<h3>Logistic Regression</h3>
+<p class="num c-red">91.22%</p>
+<div class="track"><div class="fill bg-red" style="width:41.5%"></div></div>
+<p class="txt">AUC 96.84% · F1 92.95%<br>375 wrong out of 4,269</p>
+</div>
+</div>
+<p class="note" style="margin-top:16px">Accuracy bars start at 85%.</p>
+<div class="row" style="margin-top:32px;gap:64px">
+<p class="txt grow"><span class="strong">Why the gap?</span> Approval flips at a hard cut-off (CIBIL 550). Trees learn cut-offs; logistic regression fits one smooth line, so it misses 375 people.</p>
+<p class="txt grow"><span class="strong">Why the tree, not the forest?</span> It’s only 0.11 points behind, and it can tell every rejected applicant exactly why.</p>
+</div>
+<aside>From the AI Studio run: Decision Tree 99.84%, Random Forest 99.95%, Logistic Regression 91.22%. “Wrong” is how many of the 4,269 applicants were misclassified across the 10 folds. Trees win because the bank’s rule is a cut-off. We pick the Decision Tree because it’s within 0.11 points of the forest and explainable, which matters when you reject someone’s loan.</aside>
+</section>

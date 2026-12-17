@@ -1,0 +1,13 @@
+<section id="cleaning">
+<p class="eyebrow">Data cleaning</p>
+<h2>The data looked clean. It wasn’t.</h2>
+<div class="row body-gap" style="gap:24px">
+<div class="card grow rise d1" style="padding:32px;gap:12px"><p class="num c-red">12</p><h3>column names</h3><p class="txt">had a hidden space in front, like “ cibil_score”.</p><p class="op">Rename by Replacing</p></div>
+<div class="card grow rise d2" style="padding:32px;gap:12px"><p class="num c-red">12,807</p><h3>text values</h3><p class="txt">had a leading space, so “Approved” didn’t match.</p><p class="op">Trim</p></div>
+<div class="card grow rise d3" style="padding:32px;gap:12px"><p class="num c-red">28</p><h3>negative assets</h3><p class="txt">Residential assets of −₹1 lakh are impossible. Set to 0.</p><p class="op">Generate Attributes</p></div>
+<div class="card grow rise d4" style="padding:32px;gap:12px"><p class="num">0 / 0</p><h3>missing / duplicates</h3><p class="txt">Checked every column. Nothing to fill or drop.</p><p class="op">Statistics view</p></div>
+<div class="card card-teal grow rise d5" style="padding:32px;gap:12px"><p class="num c-teal">3</p><h3>new features</h3><p class="txt">loan_to_income, total_assets, asset_coverage</p><p class="op">Generate Attributes</p></div>
+</div>
+<p class="lead" style="margin-top:48px">Outliers kept on purpose: very large asset values are wealthy applicants, not typos.</p>
+<aside>The data looked clean but wasn’t. 12 of 13 column names had a hidden leading space, every text value had one too, and 28 rows had negative residential assets, which is impossible, so we set them to zero. No missing values or duplicates. We kept outliers because rich applicants are real. Then we engineered three features a loan officer would use: loan to income, total assets and asset coverage. The grey italic line on each card is the AI Studio operator we used.</aside>
+</section>
