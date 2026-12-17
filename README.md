@@ -36,17 +36,19 @@ Problem statement: **Loan Approval**. Track A (Siemens AI Studio / RapidMiner). 
 | Track B link | leave blank (skipped) |
 | Problem statement | Loan Approval. Full sentence in `docs/4_Form_Answers.md` |
 
-> The `.rmp` was written by hand and **has not been run inside AI Studio yet**. Run it once on a Windows laptop with AI Studio (steps below) before uploading. Every number in the deck was reproduced in Python (`work/analysis.py`).
+> ✅ The `.rmp` was run in Siemens AI Studio 2609 on 17 Dec 2026 with no changes needed. The deck uses the AI Studio numbers.
 
 ---
 
-## Results (10-fold stratified cross-validation, 4,269 applications)
+## Results: Siemens AI Studio 2609 (10-fold stratified cross-validation, 4,269 applications)
 
 | Model | Accuracy | Precision | Recall | F1 | AUC | Wrong |
 |---|---|---|---|---|---|---|
-| **Decision Tree** | **99.98%** | 100.00% | 99.96% | 99.98% | 99.98% | 1 |
-| Random Forest (100 trees) | 99.95% | 99.93% | 100.00% | 99.96% | 100.00% | 2 |
-| Logistic Regression | 91.22% | 92.74% | 93.19% | 92.95% | 96.90% | 375 |
+| **Decision Tree** | **99.84%** | 99.74% | 100.00% | 99.87% | 99.86% | 7 |
+| Random Forest (100 trees) | 99.95% | 99.96% | 99.96% | 99.96% | 100.00% | 2 |
+| Logistic Regression | 91.22% | 92.85% | 93.07% | 92.95% | 96.84% | 375 |
+
+These come from the AI Studio run (details: `docs/AI_Studio_Results.md`). The Python cross-check in `work/` agrees within 0.15 points (Decision Tree 99.98%, Random Forest 99.95%, Logistic Regression 91.22%).
 
 **Key insights**
 1. **CIBIL 550 is a cliff.** Below 550, 10.4% are approved; at 550 or above, 99.5%. "CIBIL ≥ 550 → approve" alone is right 95.4% of the time.
@@ -122,8 +124,8 @@ work/         analysis.py (cleaning + models, mirrors the .rmp) · deck_charts.p
 ```
 
 ## Before the deadline
-- [ ] Teammate on Windows: run Claude Code with `CLAUDE.md` (installs AI Studio, runs and fixes the `.rmp`), then export it from the GUI
-- [ ] If AI Studio's decimals differ, update slide 6
+- [x] Teammate on Windows ran the `.rmp` in AI Studio; results are in `docs/AI_Studio_Results.md`
+- [x] Slide 6 updated to the AI Studio numbers
 - [ ] Team leader submits the form with name + USN, before **Thu 17 Dec, 6:00 PM**
 - [ ] Demo day: deck + AI Studio (already run once) open; follow `docs/2_Demo_Script_5min.md`
 
